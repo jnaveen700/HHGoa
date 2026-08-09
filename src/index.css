@@ -1,0 +1,239 @@
+:root {
+  --color-forest-green: #0C613A;
+  --color-forest-dark: #063B23;
+  --color-forest-light: #12824e;
+  --color-magenta: #FF007A;
+  --color-magenta-hover: #e0006b;
+  --color-canary-yellow: #FFDE00;
+  --color-cream: #FAF8E7;
+  --color-outline-black: #111111;
+  
+  --font-header: 'Syne', 'Playfair Display', serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-body: 'Outfit', sans-serif;
+  --font-hindi: 'Rozha One', 'Tiro Devanagari Hindi', serif;
+
+  /* Apple-Grade Motion Curves */
+  --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --smooth-fast: 0.2s var(--apple-ease);
+  --smooth-medium: 0.4s var(--apple-ease);
+
+  /* Refined Thin Outline Styling */
+  --border-thin: 1.5px solid var(--color-outline-black);
+  --border-medium: 2px solid var(--color-outline-black);
+  --shadow-apple: 4px 4px 0px #111111;
+  --shadow-apple-hover: 6px 6px 0px #111111;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-forest-green);
+  color: var(--color-outline-black);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  background-image: 
+    radial-gradient(var(--color-forest-light) 1px, transparent 0),
+    linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 24px 24px, 48px 48px, 48px 48px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Utilities */
+.font-header {
+  font-family: var(--font-header);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-hindi {
+  font-family: var(--font-hindi);
+}
+
+/* Refined Apple-Style Cards (16px border-radius & 1.5px border) */
+.apple-card {
+  background-color: var(--color-cream);
+  border: var(--border-thin);
+  box-shadow: var(--shadow-apple);
+  border-radius: 16px;
+  position: relative;
+}
+
+.apple-card-dark {
+  background-color: var(--color-forest-dark);
+  color: var(--color-cream);
+  border: var(--border-thin);
+  box-shadow: var(--shadow-apple);
+  border-radius: 16px;
+}
+
+/* Interactive Element Motion */
+.apple-interactive {
+  transition: transform 0.2s var(--apple-ease), 
+              box-shadow 0.2s var(--apple-ease), 
+              background-color 0.2s ease-in-out;
+  user-select: none;
+}
+
+.apple-interactive:hover {
+  transform: translateY(-2px);
+}
+
+.apple-interactive:active {
+  transform: scale(0.98);
+}
+
+.neo-button {
+  background-color: var(--color-canary-yellow);
+  color: var(--color-outline-black);
+  border: var(--border-thin);
+  box-shadow: 3px 3px 0px #111111;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s var(--apple-ease), box-shadow 0.2s var(--apple-ease), background-color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  user-select: none;
+  text-transform: uppercase;
+}
+
+.neo-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 5px 5px 0px #111111;
+}
+
+.neo-button:active {
+  transform: scale(0.98);
+  box-shadow: 2px 2px 0px #111111;
+}
+
+.neo-button-magenta {
+  background-color: var(--color-magenta);
+  color: #ffffff;
+}
+
+.neo-button-magenta:hover {
+  background-color: var(--color-magenta-hover);
+}
+
+.neo-button-green {
+  background-color: var(--color-forest-green);
+  color: var(--color-cream);
+}
+
+.neo-button-outline {
+  background-color: #ffffff;
+  color: var(--color-outline-black);
+}
+
+/* Form Inputs with uniform 10px border-radius & 1.5px border */
+.apple-input {
+  width: 100%;
+  padding: 10px 14px 10px 42px;
+  background-color: #ffffff;
+  border: var(--border-thin);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-outline-black);
+  box-shadow: 2px 2px 0px #111111;
+  outline: none;
+  transition: border-color 0.2s var(--apple-ease), box-shadow 0.2s var(--apple-ease);
+}
+
+.apple-input:focus {
+  border-color: var(--color-magenta);
+  box-shadow: 3px 3px 0px var(--color-magenta);
+}
+
+.apple-select {
+  width: 100%;
+  padding: 10px 14px 10px 42px;
+  background-color: #ffffff;
+  border: var(--border-thin);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-outline-black);
+  box-shadow: 2px 2px 0px #111111;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s var(--apple-ease);
+}
+
+/* Devanagari Hindi Text Stroke */
+.hindi-hero {
+  font-family: var(--font-hindi);
+  color: var(--color-magenta);
+  -webkit-text-stroke: 1.2px var(--color-canary-yellow);
+  text-shadow: 2px 2px 0px #111111;
+  display: inline-block;
+}
+
+/* Fluid Slider Styling */
+input[type="range"] {
+  accent-color: var(--color-magenta);
+  transition: opacity 0.2s ease;
+}
+
+/* Canvas Wrapper */
+.canvas-wrapper {
+  border: var(--border-medium);
+  box-shadow: var(--shadow-apple);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  touch-action: none;
+}
+
+/* Floating Toast Notification */
+.neo-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--color-canary-yellow);
+  color: var(--color-outline-black);
+  border: var(--border-medium);
+  box-shadow: var(--shadow-apple);
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s var(--apple-ease);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-forest-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-canary-yellow);
+  border: 1.5px solid var(--color-outline-black);
+  border-radius: 4px;
+}
